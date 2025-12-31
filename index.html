@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For You, Imo 💗</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe4f2, #d9ecff);
+    color: #444;
+    overflow-x: hidden;
+  }
+
+  /* FLOATING BACKGROUND SHAPES */
+  .bg-shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.5;
+    z-index: -1;
+    animation: float 12s infinite alternate ease-in-out;
+  }
+
+  .pink { background: #ffb6d9; width: 300px; height: 300px; top: 10%; left: -100px; }
+  .blue { background: #b6dbff; width: 350px; height: 350px; bottom: 10%; right: -120px; }
+
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-60px); }
+  }
+
+  .container {
+    max-width: 850px;
+    margin: auto;
+    padding: 100px 20px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 3rem;
+    color: #ff6fae;
+    margin-bottom: 25px;
+  }
+
+  p {
+    font-size: 1.25rem;
+    line-height: 1.9;
+    margin-bottom: 28px;
+  }
+
+  /* GLASS CARD */
+  .card-box {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    border-radius: 35px;
+    padding: 60px 40px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    animation: fadeInUp 1.2s ease;
+  }
+
+  /* BUTTONS */
+  .btn {
+    background: linear-gradient(135deg, #ff9ecf, #8ec5ff);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    transition: transform 0.25s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.08);
+  }
+
+  /* MUSIC CONTROLS */
+  .music-controls {
+    margin-top: 30px;
+  }
+
+  .slider {
+    width: 160px;
+    margin-top: 10px;
+  }
+
+  /* LETTER / REASONS */
+  .reasons { display: none; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+  }
+
+  .reason {
+    background: rgba(255,255,255,0.75);
+    border-radius: 25px;
+    padding: 35px 22px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    min-height: 150px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+  }
+
+  .reason:hover {
+    transform: translateY(-6px);
+  }
+
+  .front { font-size: 2.3rem; }
+  .back { display: none; font-size: 1.1rem; }
+
+  .reason.show .front { display: none; }
+  .reason.show .back { display: block; animation: fadeIn 0.5s ease; }
+
+  .final {
+    margin-top: 70px;
+    font-size: 2.4rem;
+    color: #ff6fae;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="bg-shape pink"></div>
+<div class="bg-shape blue"></div>
+
+<audio id="song" preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <!-- LOVE LETTER -->
+  <div class="card-box" id="letter">
+    <h1>My Imo 💗</h1>
+
+    <p>
+      I still remember the first time I saw you.
+      Something about you stayed with me —
+      like my heart noticed you before I did.
+    </p>
+
+    <p>
+      From sneaking seats together,
+      to studying at Second Cup,
+      coffee on the table and books open —
+      while all I could really focus on was you.
+    </p>
+
+    <p>
+      I’ll never forget the first time we held hands,
+      or that first hug —
+      how warm I felt,
+      like everything suddenly felt right.
+    </p>
+
+    <p>
+      When I think about the future,
+      I don’t imagine places or plans —
+      I imagine *us*.
+      Growing together, side by side,
+      and one day building a life together.
+    </p>
+
+    <button class="btn" onclick="openHeart()">Open my heart 💗</button>
+
+    <div class="music-controls">
+      <button class="btn" onclick="toggleMusic()">Our song 🎵</button><br/>
+      <input type="range" min="0" max="1" step="0.01" value="0.7"
+             class="slider" onchange="setVolume(this.value)">
+    </div>
+  </div>
+
+  <!-- REASONS -->
+  <div class="card-box reasons" id="reasons">
+    <h1>Why I Love You 💙</h1>
+
+    <div class="grid">
+      <div class="reason" onclick="flip(this)"><div class="front">💗</div><div class="back">From the first moment, my heart chose you</div></div>
+      <div class="reason" onclick="flip(this)"><div class="front">💙</div><div class="back">Because even studying, I couldn’t stop looking at you</div></div>
+      <div class="reason" onclick="flip(this)"><div class="front">💗</div><div class="back">Because holding your hand made me feel calm</div></div>
+      <div class="reason" onclick="flip(this)"><div class="front">💙</div><div class="back">Because your hugs feel warm and safe</div></div>
+      <div class="reason" onclick="flip(this)"><div class="front">💗</div><div class="back">Because I see my future with you</div></div>
+      <div class="reason" onclick="flip(this)"><div class="front">💙</div><div class="back">Because one day, I want to marry you (You'll always be my one and only autistic nigga)</div></div>
+    </div>
+
+    <div class="final">
+      I love you 💗
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const song = document.getElementById("song");
+
+  function toggleMusic() {
+    if (song.paused) {
+      song.play();
+    } else {
+      song.pause();
+    }
+  }
+
+  function setVolume(v) {
+    song.volume = v;
+  }
+
+  function openHeart() {
+    document.getElementById("letter").style.display = "none";
+    document.getElementById("reasons").style.display = "block";
+  }
+
+  function flip(card) {
+    card.classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>
